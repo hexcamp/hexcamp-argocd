@@ -36,6 +36,7 @@ spec:
               #./update-cronjob.sh || true
               IP=$(cat /data/ec2.json | jq -r '.[] | select(.name == "minikube9").publicIp')
               echo IP: $IP
+              ./update-minikube9-localnet-farm-cronjob.sh $IP || true
               ./update-ns1-test-hex-camp-cronjob.sh $IP || true
               cd ../..
               echo ">>> minikube10"
@@ -43,6 +44,7 @@ spec:
               #./update-cronjob.sh || true
               IP=$(cat /data/ec2.json | jq -r '.[] | select(.name == "minikube10").publicIp')
               echo IP: $IP
+              ./update-minikube10-localnet-farm-cronjob.sh $IP || true
               ./update-ns2-test-hex-camp-cronjob.sh $IP || true
               cd ../..
               echo ">>> minikube11"
@@ -50,6 +52,7 @@ spec:
               #./update-cronjob.sh || true
               IP=$(cat /data/ec2.json | jq -r '.[] | select(.name == "minikube11").publicIp')
               echo IP: $IP
+              ./update-minikube11-localnet-farm-cronjob.sh $IP || true
               ./update-ns3-test-hex-camp-cronjob.sh $IP || true
               cd ../..
               #while true; do sleep 60; done
