@@ -16,14 +16,12 @@ spec:
           containers:
           - name: tofu
             image: ghcr.io/hexcamp/hexcamp-knative-images/tofu-spot-watcher@sha256:ed2d0e6b2aaa725938d11d00152a880bee4b9c701f9b1b601cb2073a697f8438
-            envFrom:
-            - secretRef:
-                name: aws-credentials
             command: [ sh, -c ]
             args:
             - |
               set -euxo pipefail
               cd /data
+              curl https://69m6b301kkk9b2l1.lambda-web.global.on.aws/ | jq | tee ec2.json
               #while true; do sleep 60; done
               if [ ! -d hexcamp-terraform-aws-minikube ]; then
                 git clone https://github.com/hexcamp/hexcamp-terraform-aws-minikube.git
@@ -32,18 +30,24 @@ spec:
               git pull
               echo ">>> minikube9"
               cd examples/minikube9
-              ./update-cronjob.sh || true
-              ./update-ns1-test-hex-camp-cronjob.sh || true
+              #./update-cronjob.sh || true
+              IP=$(cat ec2.json | jq -r '.[] | select(.name == "minikube9").publicIp')
+              echo IP: $IP
+              #./update-ns1-test-hex-camp-cronjob.sh || true
               cd ../..
               echo ">>> minikube10"
               cd examples/minikube10
-              ./update-cronjob.sh || true
-              ./update-ns2-test-hex-camp-cronjob.sh || true
+              #./update-cronjob.sh || true
+              IP=$(cat ec2.json | jq -r '.[] | select(.name == "minikube10").publicIp')
+              echo IP: $IP
+              #./update-ns2-test-hex-camp-cronjob.sh || true
               cd ../..
               echo ">>> minikube11"
               cd examples/minikube11
-              ./update-cronjob.sh || true
-              ./update-ns3-test-hex-camp-cronjob.sh || true
+              #./update-cronjob.sh || true
+              IP=$(cat ec2.json | jq -r '.[] | select(.name == "minikube11").publicIp')
+              echo IP: $IP
+              #./update-ns3-test-hex-camp-cronjob.sh || true
               cd ../..
               #while true; do sleep 60; done
               ./send-ips-as-cloudevent.sh
