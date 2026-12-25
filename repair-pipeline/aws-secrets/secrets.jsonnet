@@ -1,10 +1,8 @@
 function(
-  jimpickAccessKeyId='xxx',
-  jimpickSecretAccessKey='xxx',
   jimpickDnsReadonlyAccessKeyId='xxx',
   jimpickDnsReadonlySecretAccessKey='xxx',
-  localnetFarmAccessKeyId='xxx',
-  localnetFarmSecretAccessKey='xxx',
+  jimpickCaddyDnsAccessKeyId='xxx',
+  jimpickCaddyDnsSecretAccessKey='xxx',
   sshRsaPub='xxx',
 	rclonePassword='xxx',
 )
@@ -18,12 +16,10 @@ function(
       },
       type: 'Opaque',
       data: {
-        JIMPICK_ACCESS_KEY_ID: jimpickAccessKeyId,
-        JIMPICK_SECRET_ACCESS_KEY: jimpickSecretAccessKey,
         JIMPICK_DNS_READONLY_ACCESS_KEY_ID: jimpickDnsReadonlyAccessKeyId,
         JIMPICK_DNS_READONLY_SECRET_ACCESS_KEY: jimpickDnsReadonlySecretAccessKey,
-        LOCALNET_FARM_ACCESS_KEY_ID: localnetFarmAccessKeyId,
-        LOCALNET_FARM_SECRET_ACCESS_KEY: localnetFarmSecretAccessKey,
+        JIMPICK_CADDY_DNS_ACCESS_KEY_ID: jimpickCaddyDnsAccessKeyId,
+        JIMPICK_CADDY_DNS_SECRET_ACCESS_KEY: jimpickCaddyDnsSecretAccessKey,
         SSH_RSA_PUB: sshRsaPub,
 				RCLONE_PASSWORD: rclonePassword,
       },

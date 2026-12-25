@@ -16,6 +16,9 @@ spec:
           containers:
           - name: tofu
             image: ghcr.io/hexcamp/hexcamp-knative-images/tofu-spot-watcher@sha256:ed2d0e6b2aaa725938d11d00152a880bee4b9c701f9b1b601cb2073a697f8438
+            envFrom:
+            - secretRef:
+                name: aws-credentials
             command: [ sh, -c ]
             args:
             - |

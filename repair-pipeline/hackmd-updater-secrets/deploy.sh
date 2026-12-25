@@ -5,7 +5,7 @@
 . ../../.env
 . .env
 
-SSH_RSA_PUB=$(cat ~/.ssh/id_rsa.pub)
+#SSH_RSA_PUB=$(cat ~/.ssh/id_rsa.pub)
 
 CLUSTER=ryzen9
 
