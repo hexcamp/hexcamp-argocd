@@ -26,8 +26,8 @@ argocd app create $CLUSTER-repair-aws-secrets \
   --dest-namespace repair \
   --jsonnet-tla-str jimpickDnsReadonlyAccessKeyId=$JIMPICK_DNS_READONLY_ACCESS_KEY_ID_BASE64 \
   --jsonnet-tla-str jimpickDnsReadonlySecretAccessKey=$JIMPICK_DNS_READONLY_SECRET_ACCESS_KEY_BASE64 \
-  --jsonnet-tla-str jimpickCaddyDnsReadonlyAccessKeyId=$JIMPICK_CADDY_DNS_ACCESS_KEY_ID_BASE64 \
-  --jsonnet-tla-str jimpickCaddyDnsReadonlySecretAccessKey=$JIMPICK_CADDY_DNS_SECRET_ACCESS_KEY_BASE64 \
+  --jsonnet-tla-str jimpickCaddyDnsAccessKeyId=$JIMPICK_CADDY_DNS_ACCESS_KEY_ID_BASE64 \
+  --jsonnet-tla-str jimpickCaddyDnsSecretAccessKey=$JIMPICK_CADDY_DNS_SECRET_ACCESS_KEY_BASE64 \
   --jsonnet-tla-str sshRsaPub=$SSH_RSA_PUB_BASE64 \
   --jsonnet-tla-str rclonePassword=$RCLONE_PASSWORD_BASE64 \
 
